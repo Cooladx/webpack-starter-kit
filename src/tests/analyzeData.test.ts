@@ -1,20 +1,20 @@
 import { expect, test } from "vitest";
 import analyzeArray from "../analyzeData";
 
-
+const numbers: number[] = [1, 8, 3, 4, 2, 6]
 
 test("calculator to perform operation add", () => {
-  expect(analyzeArray.average(1, 2)).toBe(4);
+expect(analyzeArray(numbers).average).toBe(4);
 });
 
 test("calculator to perform operation subtract", () => {
-  expect(analyzeArray.min(10, 2)).toBe(1);
+  expect(analyzeArray(numbers).min).toBe(1);
 });
 
 test("calculator to perform operation divide", () => {
-  expect(analyzeArray.max(50, 10)).toBe(8);
+  expect(analyzeArray(numbers).max).toBe(8);
 });
 
 test("calculator to perform operation multiply", () => {
-  expect(analyzeArray.length(7, 7)).toBe(6);
+  expect(analyzeArray(numbers).length).toBe(6);
 });
