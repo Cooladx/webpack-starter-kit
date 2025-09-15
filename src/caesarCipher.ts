@@ -11,8 +11,8 @@ export function processStringIntoShiftedCharacters(
     //console.log(charArray[i]!.charCodeAt(0) + 3);
     let asciicode = charArray[i]!.charCodeAt(0);
     if (
-      (asciicode >= 65 && asciicode <= 90) || // from all uppercase A-Z
-      (asciicode >= 97 && asciicode <= 122) // from all lowercase a-z
+      (asciicode > 65 && asciicode < 90) || // from all uppercase A-Z
+      (asciicode >= 97 && asciicode < 122) // from all lowercase a-z
     ) {
       // Logic to change the ascii character's code with ciphershift.
       charArray[i]!.charCodeAt(0) + ciphershift;
