@@ -20,27 +20,26 @@ const obj = {
 
 const object = analyzeArray([1, 8, 3, 4, 2, 6]);
 
-object == {
-   average: 4,
-   min: 1,
-   max: 8,
-   length: 6
-};
+
 
 function getAvg(total: number, numArr: number[]): number {
   for (let i = 0; i < numArr.length; i++) {
-    total += numArr[i];
+    total += numArr[i] as number;
   }
   const average: number = total / numArr.length;
   return average;
 }
 
-function getMin(numArr: number[]): number {
-  let smallestNum: number = numArr[0]!;
+function getMin(numArr: number[]): number | null{
+  if (numArr.length === 0) {
+  return null;
+}
+  let smallestNum: number = numArr[0] as number;
 
   for (let i = 0; i < numArr.length; i++) {
-    if (numArr[i] < smallestNum) {
-      smallestNum = numArr[i];
+    
+    if (numArr[i] as number < smallestNum) {
+      smallestNum = numArr[i] as number;
     } else {
       console.log(
         `${numArr[i]} is not smaller than smallestNum: ${smallestNum}`,
@@ -50,11 +49,11 @@ function getMin(numArr: number[]): number {
   return smallestNum;
 }
 
-function getMax(numArr: number[]): number {
-  let biggestNum: number = numArr[0]!;
+function getMax(numArr: number[]): number | null {
+  let biggestNum: number = numArr[0] as number;
   for (let i = 0; i < numArr.length; i++) {
-    if (numArr[i] > biggestNum) {
-      biggestNum = numArr[i];
+    if (numArr[i] as number > biggestNum) {
+      biggestNum = numArr[i] as number;
     } else {
       console.log(
         `${numArr[i]} is not bigger than smallestNum: ${biggestNum}`,
