@@ -19,3 +19,10 @@ test("Case 4: Punctuation, spaces, and non other alphabetical chars should NOT B
     "Khoor, Zruog!",
   );
 });
+
+
+test("Case 5: Extreme CASE with Punctuation", () => {
+  expect(processStringIntoShiftedCharacters("10ab|op!@#$%^az&*()   _+12ZA", 3)).toBe(
+    "10de|rs!@#$%^dz&*()   _+12ZA",
+  );
+});
